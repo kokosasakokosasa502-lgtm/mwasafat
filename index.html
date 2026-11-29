@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>مواصفات — دليل الموبايلات</title>
+<meta name="description" content="قارن موبايلات العالم وافهم أي مواصفة بالعربي: معالج، رام، كاميرا، بطارية وأكثر.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#0b0e14;color:#e6edf3;min-height:100vh;padding-bottom:90px}
+header.top{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0b0e14 80%,transparent);padding:14px 16px 8px;border-bottom:1px solid #1c2333}
+.logo{font-size:22px;font-weight:800;letter-spacing:.5px}
+.logo b{color:#22d3ee}
+.sub{color:#8b94a7;font-size:12px;margin-top:2px}
+.nav{display:flex;gap:8px;margin-top:10px}
+.nav a{flex:1;text-align:center;text-decoration:none;color:#e6edf3;background:#151b29;border:1px solid #26314a;border-radius:10px;padding:8px 0;font-size:13px;font-weight:600}
+.nav a:active{background:#1d2740}
+#app{padding:14px 14px 30px;max-width:820px;margin:0 auto}
+.searchwrap input{width:100%;background:#151b29;border:1px solid #26314a;color:#e6edf3;border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit}
+.searchwrap input:focus{outline:none;border-color:#22d3ee}
+.brand{margin:18px 2px 8px;font-weight:800;font-size:16px;color:#22d3ee}
+.brand span{color:#8b94a7;font-weight:400;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{position:relative;display:block;background:#121826;border:1px solid #1f2940;border-radius:14px;padding:12px;text-decoration:none;color:inherit}
+.cname{font-weight:700;font-size:14px;line-height:1.4;min-height:38px}
+.cmeta{color:#8b94a7;font-size:11.5px;margin:6px 0 8px;line-height:1.5}
+.ctags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{background:#1a2236;border:1px solid #2a3552;color:#9fb3d9;border-radius:20px;padding:2px 8px;font-size:10.5px}
+.cmpbtn{position:absolute;bottom:10px;left:10px;background:#0d2430;border:1px solid #164e63;color:#67e8f9;border-radius:8px;font-size:11px;padding:5px 9px;cursor:pointer;font-family:inherit}
+.cmpbtn.on{background:#164e63;color:#fff}
+.card .ctags{padding-bottom:22px}
+.empty{color:#8b94a7;text-align:center;padding:40px 10px;line-height:2}
+.back{display:inline-block;color:#22d3ee;text-decoration:none;margin-bottom:12px;font-size:14px}
+.ptitle{font-size:22px;font-weight:800;margin-bottom:4px}
+.psub{color:#8b94a7;font-size:13px;margin-bottom:10px}
+.hint{color:#fbbf24;font-size:12.5px;margin:10px 0;line-height:1.6}
+.rows{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.row{display:flex;align-items:center;gap:10px;background:#121826;border:1px solid #1f2940;border-radius:12px;padding:12px;cursor:pointer;font-family:inherit;color:inherit;text-align:right;width:100%}
+.rl{color:#8b94a7;font-size:12.5px;min-width:88px}
+.rv{flex:1;font-size:13.5px;font-weight:600;line-height:1.5}
+.ri{background:#164e63;color:#67e8f9;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.actions{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;background:#0e7490;border:none;color:#fff;border-radius:12px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;font-family:inherit}
+.btn.ghost{background:#151b29;border:1px solid #26314a;color:#e6edf3}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none;align-items:flex-end}
+#sheet.open{display:flex}
+#sheetbox{background:#0f1522;border:1px solid #26314a;border-bottom:none;border-radius:18px 18px 0 0;width:100%;max-width:640px;margin:0 auto;max-height:82vh;overflow-y:auto;padding:18px 18px 30px}
+#sheetclose{width:100%;background:#1a2236;border:none;color:#e6edf3;border-radius:10px;padding:12px;font-size:15px;font-weight:700;cursor:pointer;margin-top:14px;font-family:inherit}
+.stitle,.ptitle+.sheet .stitle{font-size:18px;font-weight:800;color:#22d3ee;margin-bottom:6px}
+.sh{color:#fbbf24;font-weight:700;font-size:14px;margin:12px 0 4px}
+#sheetbody p,.sheet p{color:#c6cfdd;font-size:14px;line-height:1.9}
+.sep{border:none;border-top:1px solid #26314a;margin:18px 0}
+.sheet.inpage{background:#121826;border:1px solid #1f2940;border-radius:14px;padding:16px;margin-top:10px}
+.tlist{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.titem{display:flex;justify-content:space-between;align-items:center;background:#121826;border:1px solid #1f2940;border-radius:12px;padding:13px 14px;text-decoration:none;color:#e6edf3;font-weight:600;font-size:14px}
+.titem span{color:#22d3ee}
+.cmptable{display:flex;flex-direction:column;gap:2px;margin-top:12px;font-size:12.5px}
+.cmprow{display:grid;grid-template-columns:78px 1fr 1fr;gap:6px;background:#121826;border-radius:8px;padding:9px 10px;align-items:center}
+.cmprow.head{background:#151b29;font-weight:800}
+.cmprow.head a{color:#22d3ee;text-decoration:none;font-size:12px;display:block;line-height:1.4}
+.cl{color:#8b94a7;font-size:11px;line-height:1.4}
+.cv{line-height:1.5}
+.cv.win{color:#4ade80}
+.cv.lose{color:#8b94a7}
+.cv b{color:#4ade80}
+.x{background:#33141a;border:1px solid #7f1d1d;color:#fca5a5;border-radius:6px;font-size:10px;padding:2px 6px;margin-top:4px;cursor:pointer}
+.verdict{background:#0d2430;border:1px solid #164e63;border-radius:12px;padding:14px;margin-top:14px;font-size:14px;line-height:1.9}
+.verdict b{color:#4ade80}
+.verdict .hint{display:block;margin:6px 0 0}
+#cmpfab{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0e7490;color:#fff;border:none;border-radius:30px;padding:13px 26px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 24px rgba(14,116,144,.45);display:none;align-items:center;gap:6px;z-index:10;font-family:inherit}
+footer{text-align:center;color:#5b6478;font-size:11px;padding:24px 10px 10px;line-height:1.8}
+footer a{color:#8b94a7}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">مواصفات <b>📱</b></div>
+  <div class="sub">قارن أي موبايلين · افهم أي مواصفة بالعربي · شغال أوفلاين</div>
+  <nav class="nav">
+    <a href="#/">الموبايلات</a>
+    <a href="#/compare">المقارنة</a>
+    <a href="#/terms">قاموس المواصفات</a>
+  </nav>
+</header>
+<main id="app"></main>
+<button id="cmpfab"></button>
+<div id="sheet"><div id="sheetbox"><div id="sheetbody"></div><button id="sheetclose">تمام، فهمت 👌</button></div></div>
+<footer>Designed &amp; Developed by <a href="https://www.facebook.com/share/1F74oka34u/" target="_blank" rel="noopener">Kero Basha</a><br>قاعدة بيانات مُختارة من أشهر موبايلات العالم حتى 2025 · بتتوسع باستمرار</footer>
+<script>
+// Phone dataset — curated, embedded for full offline use.
+// chipTier: rough performance rank 1-10 (10 = fastest) for comparison hints.
+// seg: فئة السعر — اقتصادي / متوسط / فوق متوسط / رائد
+const PHONES = [
+// ===== Samsung =====
+{id:"a05",n:"Samsung Galaxy A05",alt:"سامسونج جالاكسي a05 جلاكسي",brand:"سامسونج",year:2023,chip:"Helio G85",chipTier:3,ram:"4/6 جيجا",storage:"64/128 جيجا",screen:{size:"6.7 بوصة",type:"PLS LCD",refresh:60,res:"HD+"},cam:"50 + 2 ميجا",camF:"8 ميجا",batt:5000,charge:25,os:"أندرويد 13",net:"4G",ip:null,seg:"اقتصادي"},
+{id:"a05s",n:"Samsung Galaxy A05s",alt:"سامسونج a05s",brand:"سامسونج",year:2023,chip:"Snapdragon 680",chipTier:3,ram:"4/6 جيجا",storage:"64/128 جيجا",screen:{size:"6.7 بوصة",type:"PLS LCD",refresh:90,res:"FHD+"},cam:"50 + 2 + 2 ميجا",camF:"13 ميجا",batt:5000,charge:25,os:"أندرويد 13",net:"4G",ip:null,seg:"اقتصادي"},
+{id:"a06",n:"Samsung Galaxy A06",alt:"سامسونج a06",brand:"سامسونج",year:2024,chip:"Helio G85",chipTier:3,ram:"4/6 جيجا",storage:"64/128 جيجا",screen:{size:"6.7 بوصة",type:"PLS LCD",refresh:60,res:"HD+"},cam:"50 + 2 ميجا",camF:"8 ميجا",batt:5000,charge:25,os:"أندرويد 14",net:"4G",ip:null,seg:"اقتصادي"},
+{id:"a15",n:"Samsung Galaxy A15",alt:"سامسونج a15",brand:"سامسونج",year:2023,chip:"Helio G99",chipTier:4,ram:"4/6/8 جيجا",storage:"128/256 جيجا",screen:{size:"6.5 بوصة",type:"Super AMOLED",refresh:90,res:"FHD+"},cam:"50 + 5 + 2 ميجا",camF:"13 ميجا",batt:5000,charge:25,os:"أندرويد 14",net:"4G",ip:null,seg:"اقتصادي"},
+{id:"a15-5g",n:"Samsung Galaxy A15 5G",alt:"سامسونج a15 5g",brand:"سامسونج",year:2023,chip:"Dimensity 6100+",chipTier:4,ram:"4/6/8 جيجا",storage:"128/256 جيجا",screen:{size:"6.5 بوصة",type:"Super AMOLED",refresh:90,res:"FHD+"},cam:"50 + 5 + 2 ميجا",camF:"13 ميجا",batt:5000,charge:25,os:"أندرويد 14",net:"5G",ip:null,seg:"اقتصادي"},
+{id:"a16",n:"Samsung Galaxy A16",alt:"سامسونج a16",brand:"سامسونج",year:2024,chip:"Helio G99",chipTier:4,ram:"4/6/8 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"Super AMOLED",refresh:90,res:"FHD+"},cam:"50 + 5 + 2 ميجا",camF:"13 ميجا",batt:5000,charge:25,os:"أندرويد 14 (6 تحديثات)",net:"4G",ip:"IP54",seg:"اقتصادي"},
+{id:"a16-5g",n:"Samsung Galaxy A16 5G",alt:"سامسونج a16 5g",brand:"سامسونج",year:2024,chip:"Dimensity 6300",chipTier:4,ram:"4/6/8 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"Super AMOLED",refresh:90,res:"FHD+"},cam:"50 + 5 + 2 ميجا",camF:"13 ميجا",batt:5000,charge:25,os:"أندرويد 14 (6 تحديثات)",net:"5G",ip:"IP54",seg:"اقتصادي"},
+{id:"a25",n:"Samsung Galaxy A25 5G",alt:"سامسونج a25",brand:"سامسونج",year:2023,chip:"Exynos 1280",chipTier:5,ram:"6/8 جيجا",storage:"128/256 جيجا",screen:{size:"6.5 بوصة",type:"Super AMOLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 8 + 2 ميجا",camF:"13 ميجا",batt:5000,charge:25,os:"أندرويد 14",net:"5G",ip:null,seg:"متوسط"},
+{id:"a26",n:"Samsung Galaxy A26 5G",alt:"سامسونج a26",brand:"سامسونج",year:2025,chip:"Exynos 1380",chipTier:5,ram:"6/8 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"Super AMOLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 8 + 2 ميجا",camF:"13 ميجا",batt:5000,charge:25,os:"أندرويد 15 (6 تحديثات)",net:"5G",ip:"IP67",seg:"متوسط"},
+{id:"a35",n:"Samsung Galaxy A35 5G",alt:"سامسونج a35",brand:"سامسونج",year:2024,chip:"Exynos 1380",chipTier:5,ram:"6/8/12 جيجا",storage:"128/256 جيجا",screen:{size:"6.6 بوصة",type:"Super AMOLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 8 + 5 ميجا",camF:"13 ميجا",batt:5000,charge:25,os:"أندرويد 14",net:"5G",ip:"IP67",seg:"متوسط"},
+{id:"a36",n:"Samsung Galaxy A36 5G",alt:"سامسونج a36",brand:"سامسونج",year:2025,chip:"Snapdragon 6 Gen 3",chipTier:6,ram:"6/8/12 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"Super AMOLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 8 + 5 ميجا",camF:"12 ميجا",batt:5000,charge:45,os:"أندرويد 15 (6 تحديثات)",net:"5G",ip:"IP67",seg:"متوسط"},
+{id:"a55",n:"Samsung Galaxy A55 5G",alt:"سامسونج a55",brand:"سامسونج",year:2024,chip:"Exynos 1480",chipTier:6,ram:"8/12 جيجا",storage:"128/256 جيجا",screen:{size:"6.6 بوصة",type:"Super AMOLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 12 + 5 ميجا",camF:"32 ميجا",batt:5000,charge:25,os:"أندرويد 14",net:"5G",ip:"IP67",seg:"فوق متوسط"},
+{id:"a56",n:"Samsung Galaxy A56 5G",alt:"سامسونج a56",brand:"سامسونج",year:2025,chip:"Exynos 1580",chipTier:7,ram:"8/12 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"Super AMOLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 12 + 5 ميجا",camF:"12 ميجا",batt:5000,charge:45,os:"أندرويد 15 (6 تحديثات)",net:"5G",ip:"IP67",seg:"فوق متوسط"},
+{id:"s23fe",n:"Samsung Galaxy S23 FE",alt:"سامسونج s23 fe اس ٢٣",brand:"سامسونج",year:2023,chip:"Exynos 2200",chipTier:7,ram:"8 جيجا",storage:"128/256 جيجا",screen:{size:"6.4 بوصة",type:"Dynamic AMOLED 2X",refresh:120,res:"FHD+"},cam:"50 (OIS) + 12 + 8 تيليفوتو ميجا",camF:"10 ميجا",batt:4500,charge:25,os:"أندرويد 13",net:"5G",ip:"IP68",seg:"فوق متوسط"},
+{id:"s24fe",n:"Samsung Galaxy S24 FE",alt:"سامسونج s24 fe",brand:"سامسونج",year:2024,chip:"Exynos 2400e",chipTier:8,ram:"8 جيجا",storage:"128/256/512 جيجا",screen:{size:"6.7 بوصة",type:"Dynamic AMOLED 2X",refresh:120,res:"FHD+"},cam:"50 (OIS) + 12 + 8 تيليفوتو ميجا",camF:"10 ميجا",batt:4700,charge:25,os:"أندرويد 14 (7 تحديثات)",net:"5G",ip:"IP68",seg:"فوق متوسط"},
+{id:"s24",n:"Samsung Galaxy S24",alt:"سامسونج s24 اس ٢٤",brand:"سامسونج",year:2024,chip:"Snapdragon 8 Gen 3 / Exynos 2400",chipTier:9,ram:"8 جيجا",storage:"128/256/512 جيجا",screen:{size:"6.2 بوصة",type:"Dynamic AMOLED 2X",refresh:120,res:"FHD+"},cam:"50 (OIS) + 12 + 10 تيليفوتو ميجا",camF:"12 ميجا",batt:4000,charge:25,os:"أندرويد 14 (7 تحديثات)",net:"5G",ip:"IP68",seg:"رائد"},
+{id:"s24u",n:"Samsung Galaxy S24 Ultra",alt:"سامسونج s24 ultra الترا",brand:"سامسونج",year:2024,chip:"Snapdragon 8 Gen 3",chipTier:9,ram:"12 جيجا",storage:"256/512 جيجا / 1 تيرا",screen:{size:"6.8 بوصة",type:"Dynamic AMOLED 2X",refresh:120,res:"QHD+"},cam:"200 (OIS) + 12 + 10 + 50 بيريسكوب ميجا",camF:"12 ميجا",batt:5000,charge:45,os:"أندرويد 14 (7 تحديثات)",net:"5G",ip:"IP68",seg:"رائد"},
+{id:"s25",n:"Samsung Galaxy S25",alt:"سامسونج s25 اس ٢٥",brand:"سامسونج",year:2025,chip:"Snapdragon 8 Elite",chipTier:10,ram:"12 جيجا",storage:"128/256/512 جيجا",screen:{size:"6.2 بوصة",type:"Dynamic AMOLED 2X",refresh:120,res:"FHD+"},cam:"50 (OIS) + 12 + 10 تيليفوتو ميجا",camF:"12 ميجا",batt:4000,charge:25,os:"أندرويد 15 (7 تحديثات)",net:"5G",ip:"IP68",seg:"رائد"},
+{id:"s25u",n:"Samsung Galaxy S25 Ultra",alt:"سامسونج s25 ultra",brand:"سامسونج",year:2025,chip:"Snapdragon 8 Elite",chipTier:10,ram:"12/16 جيجا",storage:"256/512 جيجا / 1 تيرا",screen:{size:"6.9 بوصة",type:"Dynamic AMOLED 2X",refresh:120,res:"QHD+"},cam:"200 (OIS) + 50 + 10 + 50 بيريسكوب ميجا",camF:"12 ميجا",batt:5000,charge:45,os:"أندرويد 15 (7 تحديثات)",net:"5G",ip:"IP68",seg:"رائد"},
+{id:"zflip6",n:"Samsung Galaxy Z Flip 6",alt:"سامسونج فليب 6 zflip",brand:"سامسونج",year:2024,chip:"Snapdragon 8 Gen 3",chipTier:9,ram:"12 جيجا",storage:"256/512 جيجا",screen:{size:"6.7 بوصة قابلة للطي",type:"Dynamic AMOLED 2X",refresh:120,res:"FHD+"},cam:"50 (OIS) + 12 ميجا",camF:"10 ميجا",batt:4000,charge:25,os:"أندرويد 14 (7 تحديثات)",net:"5G",ip:"IP48",seg:"رائد"},
+{id:"zfold6",n:"Samsung Galaxy Z Fold 6",alt:"سامسونج فولد 6 zfold",brand:"سامسونج",year:2024,chip:"Snapdragon 8 Gen 3",chipTier:9,ram:"12 جيجا",storage:"256/512 جيجا / 1 تيرا",screen:{size:"7.6 بوصة قابلة للطي",type:"Dynamic AMOLED 2X",refresh:120,res:"QXGA+"},cam:"50 (OIS) + 12 + 10 تيليفوتو ميجا",camF:"10 + 4 ميجا",batt:4400,charge:25,os:"أندرويد 14 (7 تحديثات)",net:"5G",ip:"IP48",seg:"رائد"},
+// ===== Apple =====
+{id:"ip11",n:"iPhone 11",alt:"ايفون 11 آيفون iphone",brand:"آبل",year:2019,chip:"Apple A13 Bionic",chipTier:6,ram:"4 جيجا",storage:"64/128/256 جيجا",screen:{size:"6.1 بوصة",type:"IPS LCD",refresh:60,res:"HD+"},cam:"12 (OIS) + 12 واسعة جدًا ميجا",camF:"12 ميجا",batt:3110,charge:18,os:"iOS 13 (يتحدث لـ iOS 18)",net:"4G",ip:"IP68",seg:"متوسط"},
+{id:"ip12",n:"iPhone 12",alt:"ايفون 12",brand:"آبل",year:2020,chip:"Apple A14 Bionic",chipTier:7,ram:"4 جيجا",storage:"64/128/256 جيجا",screen:{size:"6.1 بوصة",type:"OLED",refresh:60,res:"FHD+"},cam:"12 (OIS) + 12 واسعة جدًا ميجا",camF:"12 ميجا",batt:2815,charge:20,os:"iOS 14 (يتحدث لـ iOS 18)",net:"5G",ip:"IP68",seg:"فوق متوسط"},
+{id:"ip13",n:"iPhone 13",alt:"ايفون 13",brand:"آبل",year:2021,chip:"Apple A15 Bionic",chipTier:8,ram:"4 جيجا",storage:"128/256/512 جيجا",screen:{size:"6.1 بوصة",type:"OLED",refresh:60,res:"FHD+"},cam:"12 (OIS) + 12 واسعة جدًا ميجا",camF:"12 ميجا",batt:3240,charge:20,os:"iOS 15 (يتحدث لـ iOS 18)",net:"5G",ip:"IP68",seg:"فوق متوسط"},
+{id:"ip14",n:"iPhone 14",alt:"ايفون 14",brand:"آبل",year:2022,chip:"Apple A15 Bionic",chipTier:8,ram:"6 جيجا",storage:"128/256/512 جيجا",screen:{size:"6.1 بوصة",type:"OLED",refresh:60,res:"FHD+"},cam:"12 (OIS) + 12 واسعة جدًا ميجا",camF:"12 ميجا",batt:3279,charge:20,os:"iOS 16 (يتحدث لـ iOS 18)",net:"5G",ip:"IP68",seg:"فوق متوسط"},
+{id:"ip15",n:"iPhone 15",alt:"ايفون 15",brand:"آبل",year:2023,chip:"Apple A16 Bionic",chipTier:8,ram:"6 جيجا",storage:"128/256/512 جيجا",screen:{size:"6.1 بوصة",type:"OLED",refresh:60,res:"FHD+"},cam:"48 (OIS) + 12 واسعة جدًا ميجا",camF:"12 ميجا",batt:3349,charge:20,os:"iOS 17 (يتحدث لـ iOS 18)",net:"5G",ip:"IP68",seg:"رائد"},
+{id:"ip15pm",n:"iPhone 15 Pro Max",alt:"ايفون 15 برو ماكس",brand:"آبل",year:2023,chip:"Apple A17 Pro",chipTier:9,ram:"8 جيجا",storage:"256/512 جيجا / 1 تيرا",screen:{size:"6.7 بوصة",type:"OLED",refresh:120,res:"FHD+"},cam:"48 (OIS) + 12 + 12 بيريسكوب 5x ميجا",camF:"12 ميجا",batt:4441,charge:27,os:"iOS 17 (يتحدث لـ iOS 18)",net:"5G",ip:"IP68",seg:"رائد"},
+{id:"ip16",n:"iPhone 16",alt:"ايفون 16",brand:"آبل",year:2024,chip:"Apple A18",chipTier:9,ram:"8 جيجا",storage:"128/256/512 جيجا",screen:{size:"6.1 بوصة",type:"OLED",refresh:60,res:"FHD+"},cam:"48 (OIS) + 12 واسعة جدًا ميجا",camF:"12 ميجا",batt:3561,charge:25,os:"iOS 18",net:"5G",ip:"IP68",seg:"رائد"},
+{id:"ip16p",n:"iPhone 16 Pro",alt:"ايفون 16 برو",brand:"آبل",year:2024,chip:"Apple A18 Pro",chipTier:10,ram:"8 جيجا",storage:"128/256/512 جيجا / 1 تيرا",screen:{size:"6.3 بوصة",type:"OLED",refresh:120,res:"FHD+"},cam:"48 (OIS) + 48 واسعة جدًا + 12 بيريسكوب 5x ميجا",camF:"12 ميجا",batt:3582,charge:25,os:"iOS 18",net:"5G",ip:"IP68",seg:"رائد"},
+{id:"ip16pm",n:"iPhone 16 Pro Max",alt:"ايفون 16 برو ماكس",brand:"آبل",year:2024,chip:"Apple A18 Pro",chipTier:10,ram:"8 جيجا",storage:"256/512 جيجا / 1 تيرا",screen:{size:"6.9 بوصة",type:"OLED",refresh:120,res:"FHD+"},cam:"48 (OIS) + 48 واسعة جدًا + 12 بيريسكوب 5x ميجا",camF:"12 ميجا",batt:4685,charge:25,os:"iOS 18",net:"5G",ip:"IP68",seg:"رائد"},
+{id:"ip16e",n:"iPhone 16e",alt:"ايفون 16e",brand:"آبل",year:2025,chip:"Apple A18",chipTier:9,ram:"8 جيجا",storage:"128/256/512 جيجا",screen:{size:"6.1 بوصة",type:"OLED",refresh:60,res:"FHD+"},cam:"48 (OIS) ميجا",camF:"12 ميجا",batt:4005,charge:20,os:"iOS 18",net:"5G",ip:"IP68",seg:"فوق متوسط"},
+];
+
+// Dataset part 2 — Xiaomi / Redmi / Poco / Realme
+const PHONES2 = [
+// ===== Xiaomi / Redmi =====
+{id:"ra3",n:"Xiaomi Redmi A3",alt:"شاومي ريدمي a3 ريدمى",brand:"شاومي",year:2024,chip:"Helio G36",chipTier:2,ram:"3/4/6 جيجا",storage:"64/128 جيجا",screen:{size:"6.7 بوصة",type:"IPS LCD",refresh:90,res:"HD+"},cam:"8 ميجا",camF:"5 ميجا",batt:5000,charge:10,os:"أندرويد 14",net:"4G",ip:null,seg:"اقتصادي"},
+{id:"r13c",n:"Xiaomi Redmi 13C",alt:"شاومي ريدمي 13c",brand:"شاومي",year:2023,chip:"Helio G85",chipTier:3,ram:"4/6/8 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"IPS LCD",refresh:90,res:"HD+"},cam:"50 + 2 ميجا",camF:"8 ميجا",batt:5000,charge:18,os:"أندرويد 13",net:"4G",ip:null,seg:"اقتصادي"},
+{id:"r14c",n:"Xiaomi Redmi 14C",alt:"شاومي ريدمي 14c",brand:"شاومي",year:2024,chip:"Helio G81 Ultra",chipTier:3,ram:"4/6/8 جيجا",storage:"128/256 جيجا",screen:{size:"6.9 بوصة",type:"IPS LCD",refresh:120,res:"HD+"},cam:"50 ميجا",camF:"13 ميجا",batt:5160,charge:18,os:"أندرويد 14",net:"4G",ip:"IP52",seg:"اقتصادي"},
+{id:"rn13",n:"Xiaomi Redmi Note 13",alt:"شاومي ريدمي نوت 13",brand:"شاومي",year:2024,chip:"Dimensity 6080",chipTier:4,ram:"6/8 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"AMOLED",refresh:120,res:"FHD+"},cam:"108 + 8 + 2 ميجا",camF:"16 ميجا",batt:5000,charge:33,os:"أندرويد 13",net:"4G",ip:"IP54",seg:"متوسط"},
+{id:"rn13p",n:"Xiaomi Redmi Note 13 Pro",alt:"شاومي نوت 13 برو",brand:"شاومي",year:2024,chip:"Helio G99 Ultra",chipTier:4,ram:"8/12 جيجا",storage:"256/512 جيجا",screen:{size:"6.7 بوصة",type:"AMOLED",refresh:120,res:"FHD+"},cam:"200 (OIS) + 8 + 2 ميجا",camF:"16 ميجا",batt:5000,charge:67,os:"أندرويد 13",net:"4G",ip:"IP54",seg:"متوسط"},
+{id:"rn13pp",n:"Xiaomi Redmi Note 13 Pro+ 5G",alt:"شاومي نوت 13 برو بلس",brand:"شاومي",year:2024,chip:"Dimensity 7200 Ultra",chipTier:6,ram:"8/12 جيجا",storage:"256/512 جيجا",screen:{size:"6.7 بوصة منحنية",type:"AMOLED",refresh:120,res:"1.5K"},cam:"200 (OIS) + 8 + 2 ميجا",camF:"16 ميجا",batt:5000,charge:120,os:"أندرويد 13",net:"5G",ip:"IP68",seg:"فوق متوسط"},
+{id:"rn14",n:"Xiaomi Redmi Note 14",alt:"شاومي ريدمي نوت 14",brand:"شاومي",year:2025,chip:"Dimensity 7025 Ultra",chipTier:5,ram:"6/8 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"AMOLED",refresh:120,res:"FHD+"},cam:"108 (OIS) + 8 + 2 ميجا",camF:"20 ميجا",batt:5110,charge:45,os:"أندرويد 14",net:"4G",ip:"IP64",seg:"متوسط"},
+{id:"rn14p",n:"Xiaomi Redmi Note 14 Pro",alt:"شاومي نوت 14 برو",brand:"شاومي",year:2025,chip:"Helio G100 Ultra",chipTier:5,ram:"8/12 جيجا",storage:"256/512 جيجا",screen:{size:"6.7 بوصة",type:"AMOLED",refresh:120,res:"FHD+"},cam:"200 (OIS) + 8 + 2 ميجا",camF:"32 ميجا",batt:5500,charge:67,os:"أندرويد 14",net:"4G",ip:"IP68",seg:"متوسط"},
+{id:"rn14pp",n:"Xiaomi Redmi Note 14 Pro+ 5G",alt:"شاومي نوت 14 برو بلس",brand:"شاومي",year:2025,chip:"Snapdragon 7s Gen 3",chipTier:7,ram:"8/12 جيجا",storage:"256/512 جيجا",screen:{size:"6.7 بوصة منحنية",type:"AMOLED",refresh:120,res:"1.5K"},cam:"50 (OIS) + 8 + 50 تيليفوتو ميجا",camF:"20 ميجا",batt:5110,charge:120,os:"أندرويد 14",net:"5G",ip:"IP68",seg:"فوق متوسط"},
+{id:"pocox6",n:"Poco X6 5G",alt:"بوكو x6 شاومي",brand:"شاومي",year:2024,chip:"Snapdragon 7s Gen 2",chipTier:6,ram:"8/12 جيجا",storage:"256/512 جيجا",screen:{size:"6.7 بوصة",type:"AMOLED",refresh:120,res:"1.5K"},cam:"64 (OIS) + 8 + 2 ميجا",camF:"16 ميجا",batt:5100,charge:67,os:"أندرويد 13",net:"5G",ip:"IP54",seg:"متوسط"},
+{id:"pocox6p",n:"Poco X6 Pro 5G",alt:"بوكو x6 برو",brand:"شاومي",year:2024,chip:"Dimensity 8300 Ultra",chipTier:8,ram:"8/12 جيجا",storage:"256/512 جيجا",screen:{size:"6.7 بوصة",type:"AMOLED",refresh:120,res:"1.5K"},cam:"64 (OIS) + 8 + 2 ميجا",camF:"16 ميجا",batt:5000,charge:67,os:"أندرويد 14",net:"5G",ip:"IP54",seg:"فوق متوسط"},
+{id:"pocox7p",n:"Poco X7 Pro 5G",alt:"بوكو x7 برو",brand:"شاومي",year:2025,chip:"Dimensity 8400 Ultra",chipTier:9,ram:"8/12 جيجا",storage:"256/512 جيجا",screen:{size:"6.7 بوصة",type:"AMOLED",refresh:120,res:"1.5K"},cam:"50 (OIS) + 8 ميجا",camF:"20 ميجا",batt:6000,charge:90,os:"أندرويد 15",net:"5G",ip:"IP68",seg:"فوق متوسط"},
+{id:"pocof6",n:"Poco F6 5G",alt:"بوكو f6",brand:"شاومي",year:2024,chip:"Snapdragon 8s Gen 3",chipTier:9,ram:"8/12 جيجا",storage:"256/512 جيجا",screen:{size:"6.7 بوصة",type:"AMOLED",refresh:120,res:"1.5K"},cam:"50 (OIS) + 8 ميجا",camF:"20 ميجا",batt:5000,charge:90,os:"أندرويد 14",net:"5G",ip:"IP64",seg:"فوق متوسط"},
+{id:"mi14",n:"Xiaomi 14",alt:"شاومي 14",brand:"شاومي",year:2024,chip:"Snapdragon 8 Gen 3",chipTier:9,ram:"12/16 جيجا",storage:"256/512 جيجا / 1 تيرا",screen:{size:"6.4 بوصة",type:"AMOLED",refresh:120,res:"1.5K"},cam:"50 (OIS) لايكا + 50 + 50 تيليفوتو ميجا",camF:"32 ميجا",batt:4610,charge:90,os:"أندرويد 14",net:"5G",ip:"IP68",seg:"رائد"},
+{id:"mi15",n:"Xiaomi 15",alt:"شاومي 15",brand:"شاومي",year:2025,chip:"Snapdragon 8 Elite",chipTier:10,ram:"12/16 جيجا",storage:"256/512 جيجا / 1 تيرا",screen:{size:"6.4 بوصة",type:"AMOLED",refresh:120,res:"1.5K"},cam:"50 (OIS) لايكا + 50 + 50 تيليفوتو ميجا",camF:"32 ميجا",batt:5240,charge:90,os:"أندرويد 15",net:"5G",ip:"IP68",seg:"رائد"},
+// ===== Realme =====
+{id:"rc53",n:"Realme C53",alt:"ريلمي c53 ريلمى",brand:"ريلمي",year:2023,chip:"Unisoc T612",chipTier:2,ram:"4/6 جيجا",storage:"64/128 جيجا",screen:{size:"6.7 بوصة",type:"IPS LCD",refresh:90,res:"HD+"},cam:"50 ميجا",camF:"8 ميجا",batt:5000,charge:33,os:"أندرويد 13",net:"4G",ip:null,seg:"اقتصادي"},
+{id:"rc55",n:"Realme C55",alt:"ريلمي c55",brand:"ريلمي",year:2023,chip:"Helio G88",chipTier:3,ram:"6/8 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"IPS LCD",refresh:90,res:"FHD+"},cam:"64 ميجا",camF:"8 ميجا",batt:5000,charge:33,os:"أندرويد 13",net:"4G",ip:null,seg:"اقتصادي"},
+{id:"rc67",n:"Realme C67",alt:"ريلمي c67",brand:"ريلمي",year:2024,chip:"Snapdragon 685",chipTier:3,ram:"8 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"IPS LCD",refresh:90,res:"FHD+"},cam:"108 ميجا",camF:"8 ميجا",batt:5000,charge:33,os:"أندرويد 14",net:"4G",ip:"IP54",seg:"اقتصادي"},
+{id:"rc61",n:"Realme C61",alt:"ريلمي c61",brand:"ريلمي",year:2024,chip:"Unisoc T612",chipTier:2,ram:"4/6 جيجا",storage:"64/128 جيجا",screen:{size:"6.7 بوصة",type:"IPS LCD",refresh:90,res:"HD+"},cam:"50 ميجا",camF:"5 ميجا",batt:5000,charge:10,os:"أندرويد 14",net:"4G",ip:"IP54",seg:"اقتصادي"},
+{id:"rn50",n:"Realme Note 50",alt:"ريلمي نوت 50",brand:"ريلمي",year:2024,chip:"Unisoc T612",chipTier:2,ram:"4 جيجا",storage:"64/128 جيجا",screen:{size:"6.7 بوصة",type:"IPS LCD",refresh:90,res:"HD+"},cam:"13 ميجا",camF:"5 ميجا",batt:5000,charge:10,os:"أندرويد 13",net:"4G",ip:"IP54",seg:"اقتصادي"},
+{id:"r12",n:"Realme 12 4G",alt:"ريلمي 12",brand:"ريلمي",year:2024,chip:"Snapdragon 685",chipTier:3,ram:"8 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"AMOLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 2 ميجا",camF:"16 ميجا",batt:5000,charge:67,os:"أندرويد 14",net:"4G",ip:null,seg:"متوسط"},
+{id:"r12pp",n:"Realme 12 Pro+",alt:"ريلمي 12 برو بلس",brand:"ريلمي",year:2024,chip:"Snapdragon 7s Gen 2",chipTier:6,ram:"8/12 جيجا",storage:"256/512 جيجا",screen:{size:"6.7 بوصة منحنية",type:"AMOLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 8 + 64 بيريسكوب ميجا",camF:"32 ميجا",batt:5000,charge:67,os:"أندرويد 14",net:"5G",ip:"IP65",seg:"فوق متوسط"},
+{id:"r13p",n:"Realme 13 Pro+ 5G",alt:"ريلمي 13 برو بلس",brand:"ريلمي",year:2024,chip:"Snapdragon 7s Gen 2",chipTier:6,ram:"8/12 جيجا",storage:"256/512 جيجا",screen:{size:"6.7 بوصة منحنية",type:"AMOLED",refresh:120,res:"FHD+"},cam:"50 (OIS) لايكا-ستايل + 8 + 50 بيريسكوب ميجا",camF:"32 ميجا",batt:5200,charge:80,os:"أندرويد 14",net:"5G",ip:"IP65",seg:"فوق متوسط"},
+{id:"rgt6",n:"Realme GT 6",alt:"ريلمي gt6",brand:"ريلمي",year:2024,chip:"Snapdragon 8s Gen 3",chipTier:9,ram:"12/16 جيجا",storage:"256/512 جيجا",screen:{size:"6.8 بوصة",type:"AMOLED",refresh:120,res:"1.5K"},cam:"50 (OIS) + 8 + 50 تيليفوتو ميجا",camF:"32 ميجا",batt:5500,charge:120,os:"أندرويد 14",net:"5G",ip:"IP65",seg:"رائد"},
+];
+
+// Dataset part 3 — Infinix / Tecno / Oppo / Vivo / Honor / Google / OnePlus / Nothing / Motorola / Huawei
+const PHONES3 = [
+// ===== Infinix =====
+{id:"ih40",n:"Infinix Hot 40",alt:"انفينكس هوت 40",brand:"انفينكس",year:2023,chip:"Helio G88",chipTier:3,ram:"8 جيجا",storage:"128/256 جيجا",screen:{size:"6.8 بوصة",type:"IPS LCD",refresh:90,res:"FHD+"},cam:"50 + 2 ميجا",camF:"32 ميجا",batt:5000,charge:33,os:"أندرويد 13",net:"4G",ip:null,seg:"اقتصادي"},
+{id:"ih40p",n:"Infinix Hot 40 Pro",alt:"انفينكس هوت 40 برو",brand:"انفينكس",year:2023,chip:"Helio G99",chipTier:4,ram:"8 جيجا",storage:"128/256 جيجا",screen:{size:"6.8 بوصة",type:"IPS LCD",refresh:120,res:"FHD+"},cam:"108 + 2 ميجا",camF:"32 ميجا",batt:5000,charge:33,os:"أندرويد 13",net:"4G",ip:null,seg:"اقتصادي"},
+{id:"ih50",n:"Infinix Hot 50",alt:"انفينكس هوت 50",brand:"انفينكس",year:2024,chip:"Dimensity 6300",chipTier:4,ram:"6/8 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"IPS LCD",refresh:120,res:"HD+"},cam:"48 ميجا",camF:"8 ميجا",batt:5000,charge:18,os:"أندرويد 14",net:"5G",ip:"IP54",seg:"اقتصادي"},
+{id:"in40",n:"Infinix Note 40",alt:"انفينكس نوت 40",brand:"انفينكس",year:2024,chip:"Helio G99 Ultimate",chipTier:4,ram:"8 جيجا",storage:"256 جيجا",screen:{size:"6.8 بوصة",type:"AMOLED",refresh:120,res:"FHD+"},cam:"108 (OIS) + 2 ميجا",camF:"32 ميجا",batt:5000,charge:45,os:"أندرويد 14",net:"4G",ip:"IP54",seg:"متوسط"},
+{id:"in40p",n:"Infinix Note 40 Pro",alt:"انفينكس نوت 40 برو",brand:"انفينكس",year:2024,chip:"Helio G99 Ultimate",chipTier:4,ram:"8/12 جيجا",storage:"256 جيجا",screen:{size:"6.8 بوصة منحنية",type:"AMOLED",refresh:120,res:"FHD+"},cam:"108 (OIS) + 2 ميجا",camF:"32 ميجا",batt:5000,charge:70,os:"أندرويد 14",net:"4G",ip:"IP54",seg:"متوسط"},
+{id:"igt20",n:"Infinix GT 20 Pro",alt:"انفينكس gt 20 برو للألعاب",brand:"انفينكس",year:2024,chip:"Dimensity 8200 Ultimate",chipTier:8,ram:"8/12 جيجا",storage:"256 جيجا",screen:{size:"6.8 بوصة",type:"AMOLED",refresh:144,res:"FHD+"},cam:"108 (OIS) + 2 ميجا",camF:"32 ميجا",batt:5000,charge:45,os:"أندرويد 14",net:"5G",ip:"IP54",seg:"فوق متوسط"},
+// ===== Tecno =====
+{id:"ts20",n:"Tecno Spark 20",alt:"تكنو سبارك 20",brand:"تكنو",year:2024,chip:"Helio G85",chipTier:3,ram:"8 جيجا",storage:"128/256 جيجا",screen:{size:"6.6 بوصة",type:"IPS LCD",refresh:90,res:"HD+"},cam:"50 ميجا",camF:"32 ميجا",batt:5000,charge:18,os:"أندرويد 13",net:"4G",ip:"IP53",seg:"اقتصادي"},
+{id:"ts20p",n:"Tecno Spark 20 Pro+",alt:"تكنو سبارك 20 برو بلس",brand:"تكنو",year:2024,chip:"Helio G99 Ultimate",chipTier:4,ram:"8 جيجا",storage:"256 جيجا",screen:{size:"6.8 بوصة منحنية",type:"AMOLED",refresh:120,res:"FHD+"},cam:"108 + 2 ميجا",camF:"32 ميجا",batt:5000,charge:33,os:"أندرويد 14",net:"4G",ip:"IP53",seg:"اقتصادي"},
+{id:"tc30",n:"Tecno Camon 30",alt:"تكنو كامون 30",brand:"تكنو",year:2024,chip:"Helio G99 Ultimate",chipTier:4,ram:"8/12 جيجا",storage:"256 جيجا",screen:{size:"6.8 بوصة",type:"AMOLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 2 ميجا",camF:"50 ميجا",batt:5000,charge:70,os:"أندرويد 14",net:"4G",ip:null,seg:"متوسط"},
+// ===== Oppo =====
+{id:"oa18",n:"Oppo A18",alt:"اوبو a18 أوبو",brand:"اوبو",year:2023,chip:"Helio G85",chipTier:3,ram:"4 جيجا",storage:"64/128 جيجا",screen:{size:"6.6 بوصة",type:"IPS LCD",refresh:90,res:"HD+"},cam:"8 + 2 ميجا",camF:"5 ميجا",batt:5000,charge:10,os:"أندرويد 13",net:"4G",ip:"IP54",seg:"اقتصادي"},
+{id:"oa38",n:"Oppo A38",alt:"اوبو a38",brand:"اوبو",year:2023,chip:"Helio G85",chipTier:3,ram:"4/6 جيجا",storage:"128 جيجا",screen:{size:"6.6 بوصة",type:"IPS LCD",refresh:90,res:"HD+"},cam:"50 + 2 ميجا",camF:"5 ميجا",batt:5000,charge:33,os:"أندرويد 13",net:"4G",ip:"IP54",seg:"اقتصادي"},
+{id:"oa58",n:"Oppo A58",alt:"اوبو a58",brand:"اوبو",year:2023,chip:"Helio G85",chipTier:3,ram:"6/8 جيجا",storage:"128 جيجا",screen:{size:"6.7 بوصة",type:"IPS LCD",refresh:90,res:"HD+"},cam:"50 + 2 ميجا",camF:"8 ميجا",batt:5000,charge:33,os:"أندرويد 13",net:"4G",ip:"IP54",seg:"اقتصادي"},
+{id:"oa60",n:"Oppo A60",alt:"اوبو a60",brand:"اوبو",year:2024,chip:"Snapdragon 680",chipTier:3,ram:"8 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"IPS LCD",refresh:90,res:"HD+"},cam:"50 + 2 ميجا",camF:"8 ميجا",batt:5000,charge:45,os:"أندرويد 14",net:"4G",ip:"IP54",seg:"اقتصادي"},
+{id:"oa3",n:"Oppo A3",alt:"اوبو a3",brand:"اوبو",year:2024,chip:"Snapdragon 6s 4G Gen 1",chipTier:3,ram:"6/8 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"IPS LCD",refresh:90,res:"HD+"},cam:"50 ميجا",camF:"5 ميجا",batt:5100,charge:45,os:"أندرويد 14",net:"4G",ip:"IP54",seg:"اقتصادي"},
+{id:"oreno11",n:"Oppo Reno 11 5G",alt:"اوبو رينو 11",brand:"اوبو",year:2024,chip:"Dimensity 7050",chipTier:6,ram:"8/12 جيجا",storage:"256 جيجا",screen:{size:"6.7 بوصة منحنية",type:"AMOLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 8 + 32 تيليفوتو ميجا",camF:"32 ميجا",batt:5000,charge:67,os:"أندرويد 14",net:"5G",ip:null,seg:"فوق متوسط"},
+{id:"oreno12",n:"Oppo Reno 12 5G",alt:"اوبو رينو 12",brand:"اوبو",year:2024,chip:"Dimensity 7300 Energy",chipTier:6,ram:"12 جيجا",storage:"256/512 جيجا",screen:{size:"6.7 بوصة",type:"AMOLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 8 + 2 ميجا",camF:"32 ميجا",batt:5000,charge:80,os:"أندرويد 14",net:"5G",ip:"IP65",seg:"فوق متوسط"},
+// ===== Vivo =====
+{id:"vy17s",n:"Vivo Y17s",alt:"فيفو y17s",brand:"فيفو",year:2023,chip:"Helio G85",chipTier:3,ram:"4/6 جيجا",storage:"64/128 جيجا",screen:{size:"6.6 بوصة",type:"IPS LCD",refresh:60,res:"HD+"},cam:"50 + 2 ميجا",camF:"8 ميجا",batt:5000,charge:15,os:"أندرويد 13",net:"4G",ip:"IP54",seg:"اقتصادي"},
+{id:"vy28",n:"Vivo Y28",alt:"فيفو y28",brand:"فيفو",year:2024,chip:"Helio G85",chipTier:3,ram:"6/8 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"IPS LCD",refresh:90,res:"HD+"},cam:"50 + 2 ميجا",camF:"8 ميجا",batt:6000,charge:44,os:"أندرويد 14",net:"4G",ip:"IP64",seg:"اقتصادي"},
+{id:"vy36",n:"Vivo Y36",alt:"فيفو y36",brand:"فيفو",year:2023,chip:"Snapdragon 680",chipTier:3,ram:"8 جيجا",storage:"128/256 جيجا",screen:{size:"6.6 بوصة",type:"IPS LCD",refresh:90,res:"FHD+"},cam:"50 + 2 ميجا",camF:"16 ميجا",batt:5000,charge:44,os:"أندرويد 13",net:"4G",ip:"IP54",seg:"اقتصادي"},
+{id:"vv30",n:"Vivo V30 5G",alt:"فيفو v30",brand:"فيفو",year:2024,chip:"Snapdragon 7 Gen 3",chipTier:7,ram:"8/12 جيجا",storage:"256/512 جيجا",screen:{size:"6.8 بوصة منحنية",type:"AMOLED",refresh:120,res:"1.5K"},cam:"50 (OIS) + 50 واسعة جدًا ميجا",camF:"50 ميجا",batt:5000,charge:80,os:"أندرويد 14",net:"5G",ip:"IP54",seg:"فوق متوسط"},
+{id:"vv40",n:"Vivo V40 5G",alt:"فيفو v40",brand:"فيفو",year:2024,chip:"Snapdragon 7 Gen 3",chipTier:7,ram:"8/12 جيجا",storage:"256/512 جيجا",screen:{size:"6.8 بوصة منحنية",type:"AMOLED",refresh:120,res:"1.5K"},cam:"50 (OIS) زايس + 50 واسعة جدًا ميجا",camF:"50 ميجا",batt:5500,charge:80,os:"أندرويد 14",net:"5G",ip:"IP68",seg:"فوق متوسط"},
+// ===== Honor =====
+{id:"hx8b",n:"Honor X8b",alt:"هونر x8b أونر",brand:"هونر",year:2024,chip:"Snapdragon 680",chipTier:3,ram:"8 جيجا",storage:"128/256/512 جيجا",screen:{size:"6.7 بوصة",type:"AMOLED",refresh:90,res:"FHD+"},cam:"108 + 5 + 2 ميجا",camF:"50 ميجا",batt:4500,charge:35,os:"أندرويد 13",net:"4G",ip:null,seg:"متوسط"},
+{id:"hx9b",n:"Honor X9b",alt:"هونر x9b",brand:"هونر",year:2024,chip:"Snapdragon 6 Gen 1",chipTier:5,ram:"12 جيجا",storage:"256/512 جيجا",screen:{size:"6.8 بوصة منحنية",type:"AMOLED",refresh:120,res:"1.5K"},cam:"108 + 5 + 2 ميجا",camF:"16 ميجا",batt:5800,charge:35,os:"أندرويد 13",net:"5G",ip:"IP53",seg:"متوسط"},
+{id:"hx9c",n:"Honor X9c",alt:"هونر x9c",brand:"هونر",year:2024,chip:"Snapdragon 6 Gen 1",chipTier:5,ram:"12 جيجا",storage:"256/512 جيجا",screen:{size:"6.8 بوصة منحنية",type:"AMOLED",refresh:120,res:"1.5K"},cam:"108 (OIS) + 5 ميجا",camF:"16 ميجا",batt:6600,charge:66,os:"أندرويد 14",net:"5G",ip:"IP65",seg:"فوق متوسط"},
+{id:"hmagic6p",n:"Honor Magic 6 Pro",alt:"هونر ماجيك 6 برو",brand:"هونر",year:2024,chip:"Snapdragon 8 Gen 3",chipTier:9,ram:"12/16 جيجا",storage:"256/512 جيجا / 1 تيرا",screen:{size:"6.8 بوصة منحنية",type:"OLED",refresh:120,res:"1.5K"},cam:"50 (OIS) + 50 + 180 بيريسكوب ميجا",camF:"50 ميجا",batt:5600,charge:80,os:"أندرويد 14",net:"5G",ip:"IP68",seg:"رائد"},
+// ===== Google =====
+{id:"gp8",n:"Google Pixel 8",alt:"جوجل بيكسل 8",brand:"جوجل",year:2023,chip:"Google Tensor G3",chipTier:7,ram:"8 جيجا",storage:"128/256 جيجا",screen:{size:"6.2 بوصة",type:"OLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 12 واسعة جدًا ميجا",camF:"10.5 ميجا",batt:4575,charge:27,os:"أندرويد 14 (7 تحديثات)",net:"5G",ip:"IP68",seg:"رائد"},
+{id:"gp8a",n:"Google Pixel 8a",alt:"جوجل بيكسل 8a",brand:"جوجل",year:2024,chip:"Google Tensor G3",chipTier:7,ram:"8 جيجا",storage:"128/256 جيجا",screen:{size:"6.1 بوصة",type:"OLED",refresh:120,res:"FHD+"},cam:"64 (OIS) + 13 واسعة جدًا ميجا",camF:"13 ميجا",batt:4492,charge:18,os:"أندرويد 14 (7 تحديثات)",net:"5G",ip:"IP67",seg:"فوق متوسط"},
+{id:"gp9",n:"Google Pixel 9",alt:"جوجل بيكسل 9",brand:"جوجل",year:2024,chip:"Google Tensor G4",chipTier:8,ram:"12 جيجا",storage:"128/256 جيجا",screen:{size:"6.3 بوصة",type:"OLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 48 واسعة جدًا ميجا",camF:"10.5 ميجا",batt:4700,charge:27,os:"أندرويد 14 (7 تحديثات)",net:"5G",ip:"IP68",seg:"رائد"},
+{id:"gp9p",n:"Google Pixel 9 Pro",alt:"جوجل بيكسل 9 برو",brand:"جوجل",year:2024,chip:"Google Tensor G4",chipTier:8,ram:"16 جيجا",storage:"128/256/512 جيجا / 1 تيرا",screen:{size:"6.3 بوصة",type:"OLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 48 + 48 بيريسكوب 5x ميجا",camF:"42 ميجا",batt:4700,charge:30,os:"أندرويد 14 (7 تحديثات)",net:"5G",ip:"IP68",seg:"رائد"},
+// ===== OnePlus / Nothing / Motorola / Huawei =====
+{id:"op12",n:"OnePlus 12",alt:"ون بلس 12 وانبلس",brand:"ون بلس",year:2024,chip:"Snapdragon 8 Gen 3",chipTier:9,ram:"12/16 جيجا",storage:"256/512 جيجا",screen:{size:"6.8 بوصة منحنية",type:"AMOLED",refresh:120,res:"QHD+"},cam:"50 (OIS) هاسلبلاد + 48 + 64 بيريسكوب ميجا",camF:"32 ميجا",batt:5400,charge:100,os:"أندرويد 14",net:"5G",ip:"IP65",seg:"رائد"},
+{id:"opnord4",n:"OnePlus Nord 4",alt:"ون بلس نورد 4",brand:"ون بلس",year:2024,chip:"Snapdragon 7+ Gen 3",chipTier:8,ram:"8/12/16 جيجا",storage:"128/256/512 جيجا",screen:{size:"6.7 بوصة",type:"AMOLED",refresh:120,res:"1.5K"},cam:"50 (OIS) + 8 ميجا",camF:"16 ميجا",batt:5500,charge:100,os:"أندرويد 14",net:"5G",ip:"IP65",seg:"فوق متوسط"},
+{id:"noth2a",n:"Nothing Phone (2a)",alt:"ناثينج فون 2a",brand:"ناثينج",year:2024,chip:"Dimensity 7200 Pro",chipTier:6,ram:"8/12 جيجا",storage:"128/256 جيجا",screen:{size:"6.7 بوصة",type:"AMOLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 50 واسعة جدًا ميجا",camF:"32 ميجا",batt:5000,charge:45,os:"أندرويد 14",net:"5G",ip:"IP54",seg:"متوسط"},
+{id:"motoedge50",n:"Motorola Edge 50",alt:"موتورولا ايدج 50",brand:"موتورولا",year:2024,chip:"Snapdragon 7 Gen 1 AE",chipTier:6,ram:"8/12 جيجا",storage:"256/512 جيجا",screen:{size:"6.7 بوصة منحنية",type:"pOLED",refresh:144,res:"1.5K"},cam:"50 (OIS) + 13 + 10 تيليفوتو ميجا",camF:"32 ميجا",batt:5000,charge:68,os:"أندرويد 14",net:"5G",ip:"IP68",seg:"فوق متوسط"},
+{id:"motog84",n:"Motorola Moto G84",alt:"موتورولا g84 موتو",brand:"موتورولا",year:2023,chip:"Snapdragon 695",chipTier:4,ram:"12 جيجا",storage:"256 جيجا",screen:{size:"6.5 بوصة",type:"pOLED",refresh:120,res:"FHD+"},cam:"50 (OIS) + 8 ميجا",camF:"16 ميجا",batt:5000,charge:30,os:"أندرويد 13",net:"5G",ip:"IP54",seg:"متوسط"},
+{id:"hpura70",n:"Huawei Pura 70",alt:"هواوي بيورا 70",brand:"هواوي",year:2024,chip:"Kirin 9010",chipTier:7,ram:"12 جيجا",storage:"256/512 جيجا / 1 تيرا",screen:{size:"6.6 بوصة",type:"OLED",refresh:120,res:"1.5K"},cam:"50 (OIS) + 13 + 12 بيريسكوب ميجا",camF:"13 ميجا",batt:4900,charge:66,os:"EMUI 14.2 (بدون خدمات جوجل)",net:"4G",ip:"IP68",seg:"رائد"},
+{id:"hnova12",n:"Huawei nova 12s",alt:"هواوي نوفا 12",brand:"هواوي",year:2024,chip:"Snapdragon 778G 4G",chipTier:6,ram:"8 جيجا",storage:"256 جيجا",screen:{size:"6.7 بوصة",type:"OLED",refresh:120,res:"FHD+"},cam:"50 + 8 ميجا",camF:"60 ميجا",batt:4500,charge:66,os:"EMUI 14 (بدون خدمات جوجل)",net:"4G",ip:null,seg:"فوق متوسط"},
+];
+const ALL_PHONES = [...PHONES, ...PHONES2, ...PHONES3];
+
+// Spec glossary — Arabic explainers. Each term: ما هو / ليه يهمك / لو مش موجود.
+const GLOSSARY = [
+{id:"chip",keys:["المعالج","معالج","chip","processor","cpu","هيليو","helio","دايمنسيتي","dimensity","ايكسينوس","exynos","تينسور","tensor","يونيسك","unisoc","كيرين","kirin"],t:"المعالج (البروسيسور)",w:"ده عقل الموبايل. قطعة واحدة جواها كل حاجة: وحدة الحسابات (CPU) اللي بتنفذ الأوامر، ومعالج الجرافيك (GPU) اللي بيشغل الألعاب والفيديو، ومسؤول الشبكة والكاميرا.",y:"كل ما المعالج يكون أحدث وأقوى، الموبايل يفتح التطبيقات أسرع، ميهنجش، والألعاب تشتغل سلسلة. المعالج كمان بيأثر في جودة الصور وسرعة النت.",m:"لو المعالج ضعيف هتحس بتهنيج في الفتح والتنقل بين التطبيقات، والألعاب التقيلة هتقطع أو متشتغلش خالص، والموبايل هيبقى بطيء بعد سنة استخدام."},
+{id:"snapdragon",keys:["سناب دراجون","سنابدراجون","snapdragon","كوالكوم","qualcomm"],t:"سناب دراجون (Snapdragon)",w:"ده مش موبايل، ده اسم عائلة معالجات بتحطها شركة كوالكوم الأمريكية جوا موبايلات كتير (شاومي وسامسونج وأوبو وغيرهم). الرقم اللي بعده بيبين قوته: سلسلة 4 و6 للفئة الاقتصادية، 7 للمتوسطة، و8 للفلاجشيب (أقوى حاجة).",y:"معالجات سناب دراجون مشهورة إنها قوية ومظبوطة في الألعاب واستهلاك البطارية. يعني لما تشوف Snapdragon 8 Gen 3 مثلًا، اعرف إن ده من أقوى معالجات السنة.",m:"لو الموبايل بمعالج تاني مش شرط يبقى وحش (ميدياتك وإكسينوس كويسين كتير)، بس سناب دراجون علامة ثقة عند معظم الناس."},
+{id:"nm",keys:["نانو","نانومتر","nm","دقة التصنيع"],t:"دقة تصنيع المعالج (النانومتر)",w:"المعالج بيتصنع بتكنولوجيا مقاسها بالنانومتر (4nm أو 6nm أو 7nm). الرقم الصغير معناه ترانزستورات أصغر وأقرب لبعض.",y:"كل ما الرقم يقل (4nm أحسن من 7nm)، المعالج بيبقى أسرع وأسخن أقل وبيستهلك بطارية أقل. الفلاجشيب دلوقتي 3 و4 نانو.",m:"معالج بدقة تصنيع قديمة (12nm مثلًا) هيسخن أكتر وهياكل بطارية أكتر حتى لو شكله سريع."},
+{id:"ram",keys:["رام","الرام","ram","ذاكرة عشوائية"],t:"الرام (RAM)",w:"دي ذاكرة الشغل المؤقتة. أي تطبيق مفتوح بياخد مساحة منها. هي مش مساحة تخزين صورك، دي مساحة التشغيل نفسها.",y:"كل ما الرام تزيد، تقدر تفتح تطبيقات أكتر مع بعض من غير تهنيج، والتطبيق متقفلش لو خرجت منه ورجعتله. 4 جيجا حد أدنى، 6-8 كويس جدًا، 12 للألعاب التقيلة.",m:"رام قليلة معناها إن الموبايل هيقفل التطبيقات اللي في الخلفية، وكل ما ترجع لتطبيق هيفتح من الأول، وهتحس ببطء وانت بتتنقل."},
+{id:"storage",keys:["تخزين","التخزين","مساحة","storage","ذاكرة داخلية","جيجا تخزين"],t:"مساحة التخزين الداخلية",w:"دي المساحة اللي بتحط عليها صورك وفيديوهاتك وتطبيقاتك. أشهر المقاسات 64 و128 و256 جيجا.",y:"الصور والفيديوهات بتاكل مساحة بسرعة. 64 جيجا بتملى بسرعة، 128 مريحة لمعظم الناس، و256 لو بتصور كتير أو بتحمل ألعاب تقيلة.",m:"لو المساحة خلصت الموبايل هيبقى بطيء جدًا، ومش هتقدر تحدث التطبيقات ولا تصور، ومجبر تمسح حاجات كل شوية."},
+{id:"ufs",keys:["ufs","يو اف اس","سرعة التخزين"],t:"سرعة التخزين (UFS)",w:"مش كل مساحة تخزين زي بعض. النوع UFS 3.1 أو 4.0 أسرع بكتير من الأنواع الأقدم (eMMC) في قراءة وكتابة الملفات.",y:"التخزين السريع معناه التطبيقات بتتسطب وتفتح أسرع، والفيديوهات التقيلة بتتنسخ في ثواني. بتلاقيه في الفئة المتوسطة وفوق.",m:"تخزين بطيء (eMMC في الموبايلات الرخيصة) معناه فتح بطيء للتطبيقات حتى لو المعالج كويس."},
+{id:"sdcard",keys:["كارت ميموري","microsd","ميموري كارد"],t:"كارت الميموري الخارجي",w:"بعض الموبايلات فيها مكان لكارت ميموري تزود بيه المساحة من بره.",y:"لو بتصور كتير أو بتخزن أفلام، الكارت بيديك مساحة رخيصة زيادة من غير ما تشتري نسخة أغلى.",m:"لو مفيش مكان لكارت (زي الآيفون والفلاجشيب)، المساحة اللي اخترتها هتفضل معاك طول عمر الموبايل، فاختارها صح من الأول."},
+{id:"oled",keys:["اموليد","أموليد","amoled","oled","اوليد","سوبر اموليد","poled"],t:"شاشة OLED / AMOLED",w:"نوع شاشة كل بكسل فيها بينور لوحده. الأسود فيها أسود حقيقي (البكسل بيطفي)، والألوان أغنى وأشبع.",y:"الصورة أحلى بفرق واضح في الأفلام والألعاب، والشاشة السوداء بتستهلك بطارية أقل، وبتبقى أنحف. السوبر أموليد بتاعة سامسونج من أحسن الشاشات.",m:"النوع التاني (IPS LCD) صورته عادية وألوانه أباهت، والأسود فيه بيبقى رمادي، بس أرخص وعمره أطول في حاجات زي ثبات الصورة."},
+{id:"lcd",keys:["lcd","ips","pls","اى بى اس"],t:"شاشة IPS LCD",w:"النوع التقليدي من الشاشات، بيشتغل بإضاءة خلفية لكل الشاشة. موجود في الموبايلات الاقتصادية.",y:"ميزتها إنها أرخص وما فيهاش مشكلة حرق الشاشة، وبعض الناس عينهم بتريح عليها أكتر.",m:"مقارنة بالأموليد: ألوان أباهت، أسود مش أسود حقيقي، واستهلاك بطارية أعلى مع الخلفيات الغامقة."},
+{id:"refresh",keys:["هيرتز","هرتز","معدل التحديث","refresh","120hz","90hz","144hz","هرتز"],t:"معدل تحديث الشاشة (الهيرتز)",w:"عدد مرات تحديث الصورة في الثانية. 60 هيرتز عادي، 90 و120 و144 أسلس بكتير.",y:"لما تسحب الصفحة أو تلعب، الحركة بتبان ناعمة زي الزبدة. بعد ما تتعود على 120 هيرتز صعب ترجع لـ 60.",m:"معدل 60 هيرتز مش عيب، بس هتحس إن السحب بيقطع شوية جنب موبايل 120. ومعدل أعلى بيستهلك بطارية أكتر شوية."},
+{id:"res",keys:["دقة الشاشة","fhd","qhd","hd+","1.5k","الدقة"],t:"دقة الشاشة (FHD / QHD)",w:"عدد البكسلات اللي الشاشة بترسمها. HD+ أقل، FHD+ هو المعتاد الكويس، وQHD+ أو 1.5K أعلى وأدق.",y:"دقة أعلى معناها كتابة أوضح وتفاصيل أدق في الصور والفيديو، خصوصًا على الشاشات الكبيرة.",m:"دقة HD+ على شاشة كبيرة (6.7 بوصة) هتلاحظ إن الحروف مش حادة، خصوصًا لو قربت الموبايل من عينك."},
+{id:"bright",keys:["سطوع","نيتس","nits","السطوع"],t:"سطوع الشاشة (النيتس)",w:"قوة إضاءة الشاشة، وبتتقاس بالنيتس. المهم هو السطوع العالي تحت الشمس.",y:"لو سطوع الشاشة عالي (1000 نيتس فما فوق للذروة)، هتشوف الشاشة واضحة وانت واقف في الشمس الضهر.",m:"شاشة سطوعها ضعيف هتلاقي نفسك بتغطي الموبايل بإيدك في الشارع عشان تشوف أي حاجة."},
+{id:"gorilla",keys:["جوريلا","gorilla","حماية الشاشة","زجاج"],t:"حماية الشاشة (Gorilla Glass)",w:"زجاج مقوى بيحمي الشاشة من الخدوش والكسر عند الوقوع. الإصدارات الأحدث (Victus وغيره) أقوى.",y:"بيقلل فرصة الخدوش من المفاتيح في جيبك، وبيزود فرصة نجاة الموبايل لو وقع.",m:"من غير حماية كويسة، أي وقعة بسيطة ممكن تشرخ الشاشة، وتغييرها مكلف. وبرضه لزق حماية (سكرينة) فكرة كويسة دايمًا."},
+{id:"mp",keys:["ميجا","ميجا بكسل","ميجابكسل","mp","ميجا بكسيل"],t:"الميجا بكسل في الكاميرا",w:"عدد نقاط الصورة. 50 ميجا يعني الصورة فيها 50 مليون نقطة. بس خد بالك: الرقم مش كل حاجة.",y:"رقم أعلى بيسمح بالتقريب (قص الصورة) من غير ما التفاصيل تضيع. بس حجم المستشعر والمعالجة أهم من الرقم نفسه، عشان كده آيفون 12 ميجا كان بيغلب موبايلات 108 ميجا.",m:"ميجا قليلة مع مستشعر صغير معناها صور ضعيفة التفاصيل، خصوصًا لما تقرب أو تطبع الصورة كبيرة."},
+{id:"ois",keys:["تثبيت","ois","التثبيت البصري"],t:"التثبيت البصري (OIS)",w:"العدسة نفسها بتتحرك ميكانيكيًا عشان تعوض رعشة إيدك وقت التصوير.",y:"صورك في النور الخافت تطلع أوضح من غير بهدلة، والفيديو يطلع ثابت وانت ماشي. دي من أهم حاجات الكاميرا.",m:"من غير OIS، صور الليل هتطلع مهزوزة ومضلمة، والفيديو هيبقى بيرعش، خصوصًا لو بتصور وانت بتتحرك."},
+{id:"aperture",keys:["فتحة العدسة","f/","ابرتشر"],t:"فتحة العدسة (f/1.8 مثلًا)",w:"حجم الفتحة اللي النور بيدخل منها للمستشعر. الرقم الصغير (f/1.8 أحسن من f/2.4) معناه فتحة أوسع ونور أكتر.",y:"فتحة أوسع معناها صور أحسن في الليل والأماكن المضلمة، وعزل خلفية (بوكيه) أحلى في البورتريه.",m:"فتحة ضيقة معناها صور ليل ضعيفة ومشوشة أكتر."},
+{id:"tele",keys:["تيليفوتو","telephoto","بيريسكوب","periscope","زوم"],t:"عدسة التقريب (تيليفوتو / بيريسكوب)",w:"عدسة مخصصة للزوم البصري الحقيقي، مش زوم رقمي بيهدل الصورة. البيريسكوب نوع متطور بيوصل لـ 5x وأكتر بجودة عالية.",y:"تقدر تصور حاجة بعيدة (حد على المسرح، مبنى، طائر) وتفاصيلها واضحة، وصور البورتريه بيها أحلى.",m:"من غيرها، الزوم بيبقى رقمي: الصورة بتتقص وتتبهدل كل ما تقرب أكتر."},
+{id:"ultrawide",keys:["واسعة","ultrawide","الترا وايد","الواسعة"],t:"الكاميرا الواسعة جدًا (Ultra-wide)",w:"عدسة بتصور زاوية أوسع بكتير من العادية، فتاخد منظر كامل أو مجموعة ناس كبيرة في صورة واحدة.",y:"ممتازة للمناظر الطبيعية والسفر والأماكن الضيقة، وبتديك صور بشكل مختلف ومميز.",m:"من غيرها هتضطر تبعد كتير عشان تاخد المشهد كله، ومش دايمًا في مساحة تبعد فيها."},
+{id:"4k",keys:["4k","تصوير 4k","فيديو 4k"],t:"تصوير فيديو 4K",w:"تصوير فيديو بدقة عالية جدًا (3840×2160). أعلى من الـ 1080p العادي بأربع مرات.",y:"الفيديوهات بتطلع أدق وأوضح، وتقدر تقص منها وتقرب من غير ما الجودة تضيع، ومناسبة للشاشات الكبيرة.",m:"لو الموبايل بيصور 1080p بس، الفيديو هيبقى عادي، ومش هتقدر تستفيد من شاشة التلفزيون 4K عندك."},
+{id:"battery",keys:["بطارية","البطارية","battery","مللي","mah","mAh"],t:"البطارية (mAh)",w:"سعة البطارية بالمللي أمبير. 5000 mAh هو المعتاد الكويس، و6000 فما فوق ممتاز.",y:"كل ما الرقم يزيد، الموبايل يعيش معاك أكتر. بس الاستهلاك بيعتمد كمان على المعالج والشاشة واستخدامك.",m:"بطارية صغيرة (تحت 4000) معناها إنك هتحتاج تشحن في نص اليوم، خصوصًا مع نت وألعاب."},
+{id:"charge",keys:["شحن","واط","الشحن السريع","watt","شاحن","charging"],t:"سرعة الشحن (الواط)",w:"قوة الشاحن بالواط. 10 واط بطيء، 25 كويس، 67 و120 واط بيملوا البطارية في أقل من ساعة.",y:"شحن سريع معناه ربع ساعة على الشاحن تديك نص البطارية. مفيد جدًا لو يومك طويل بره البيت.",m:"شحن بطيء (10-18 واط) معناه ساعتين وأكتر على الشاحن عشان تملى، وده بيبقى مزعج لو مستعجل."},
+{id:"wireless",keys:["لاسلكي","الشحن اللاسلكي","wireless"],t:"الشحن اللاسلكي",w:"تحط الموبايل على قاعدة شحن من غير ما توصل سلك.",y:"راحة: تحطه وترفعه في أي وقت، والمكان بتاع الشحن بيفضل نضيف من غير أسلاك.",m:"من غيره، لازم سلك كل مرة. مش عيب كبير، بس موجود غالبًا في الفلاجشيب بس."},
+{id:"5g",keys:["5g","الجيل الخامس"],t:"شبكة 5G",w:"الجيل الخامس من شبكات الموبايل. سرعة نت أعلى بكتير من 4G لما تكون متوفرة في منطقتك.",y:"تحميل أسرع وبث أوضح، والموبايل يفضل جاهز للمستقبل لما الشبكة تنتشر أكتر في مصر.",m:"من غير 5G هتفضل على 4G، وهي كويسة وكافية دلوقتي، بس بعد سنين ممكن تحس إن موبايلك متأخر."},
+{id:"nfc",keys:["nfc","ان اف سي"],t:"NFC",w:"شريحة اتصال قريب المدى. اللي بتخلي الموبايل يلمس جهاز تاني ويتبادلوا بيانات في ثانية.",y:"الدفع بالموبايل (تبصم على ماكينة الدفع في السوبر ماركت)، وربط السماعات البلوتوث بسرعة، وبعض الكروت الذكية.",m:"من غير NFC مش هتقدر تدفع بالموبايل في المحلات اللي بتقبل الدفع اللاتلامسي."},
+{id:"bt",keys:["بلوتوث","bluetooth"],t:"البلوتوث",w:"توصيل لاسلكي للسماعات والساعات الذكية والأجهزة القريبة. الإصدارات الأحدث (5.3 و5.4) أثبت وأوفر في البطارية.",y:"سماعاتك البلوتوث بتشتغل أحسن، والصوت بيوصل من غير تقطيع، والمدى أطول.",m:"بلوتوث قديم معناه تقطيع في الصوت ومدى أقصر مع السماعات."},
+{id:"fp",keys:["بصمة","الإصبع","fingerprint","بصمة الاصبع"],t:"بصمة الإصبع",w:"فتح الموبايل بصباعك. أنواع: في ظهر الموبايل، أو في زرار الباور (جنبية)، أو تحت الشاشة.",y:"فتح سريع وآمن من غير ما تكتب باسورد كل مرة، وبنفس البصمة بتأكد عمليات الدفع والتطبيقات البنكية.",m:"من غير بصمة هتكتب النمط أو الباسورد كل مرة تفتح فيها الموبايل، وده بيبقى ممل."},
+{id:"face",keys:["بصمة الوجه","face id","التعرف على الوجه"],t:"فتح بالوجه (Face Unlock)",w:"الكاميرا الأمامية بتتعرف على وشك وتفتح الموبايل. آيفون بيستخدم نظام Face ID ثلاثي الأبعاد وهو الأآمن.",y:"فتح سريع من غير ما تلمس الموبايل، وآمن في الآيفون لدرجة إنه بيشتغل مع البنوك.",m:"في الموبايلات العادية فتح الوجه بيكون بالكاميرا بس (ثنائي الأبعاد)، وهو أقل أمانًا وممكن يتخدع بصورة."},
+{id:"ip",keys:["ip68","ip67","ip54","ip65","مقاومة الماء","مقاومة الميه","مقاومة المياه"],t:"مقاومة الماء والتراب (IP67 / IP68)",w:"شهادة مقاومة: الرقم الأول للتراب والتاني للمية. IP68 يعني ممكن ينزل مية عذبة لفترة ويعيش. IP54 يعني بس رذاذ خفيف.",y:"لو الموبايل وقع في المية أو اتبل في المطر مش هيبوظ. بيديك طمأنينة في الاستخدام اليومي.",m:"من غير مقاومة، أي بلولة ممكن تبوظ الموبايل نهائي، والصيانة مكلفة. خد بالك: الضمان غالبًا مش بيغطي دخول السوائل حتى مع الشهادة."},
+{id:"jack",keys:["3.5","منفذ السماعة","جاك","سماعة"],t:"منفذ السماعة 3.5مم",w:"الفتحة الدائرية اللي بتركب فيها سماعة السلك العادية.",y:"تستخدم أي سماعة سلك رخيصة من غير محول، وتسمع وانت بتشحن في نفس الوقت لو الشاحن مش بايع من السماعة.",m:"من غيره (معظم الفلاجشيب) هتحتاج سماعة بلوتوث أو محول Type-C، ودي مصروف وإزعاج زيادة."},
+{id:"usbc",keys:["تايب سي","type-c","usb-c"],t:"منفذ USB Type-C",w:"المنفذ الحديث للشحن ونقل البيانات، شكله بيض ومتماثل (تركبه من أي اتجاه).",y:"بقى هو المعيار في كل الموبايلات حتى الآيفون من iPhone 15. شاحن واحد يكفي معظم أجهزتك.",m:"المنفذ القديم (Micro-USB) بقى نادر وبطيء، ومش هتلاقي له شواحن بسهولة بعد فترة."},
+{id:"stereo",keys:["ستيريو","سماعات ستيريو","سماعتين","stereo"],t:"سماعات ستيريو",w:"سماعتين خارجيتين (فوق وتحت) بدل سماعة واحدة.",y:"صوت أعلى وأحسن في الأفلام والألعاب، وتحس باتجاه الصوت يمين وشمال.",m:"سماعة واحدة صوتها أضعف ومسطح، وبتتغطى بإيدك بسهولة وانت ماسك الموبايل بالعرض."},
+{id:"os",keys:["نظام التشغيل","اندرويد","أندرويد","android","ios","النظام"],t:"نظام التشغيل (أندرويد / iOS)",w:"البرنامج الأساسي اللي بيشغل الموبايل. أندرويد في معظم الموبايلات، وiOS في الآيفون بس.",y:"النظام هو اللي بتحسه في كل حاجة: شكل القوائم، سرعة الاستجابة، التطبيقات المتاحة. iOS بيتميز بالسلاسة وطول التحديثات، وأندرويد بالحرية والتنوع والأسعار.",m:"نظام قديم مش بيتحدث معناه تطبيقات هتبطل تشتغل معاك بالوقت، وثغرات أمان مش هتتقفل."},
+{id:"updates",keys:["تحديث","تحديثات"],t:"تحديثات النظام",w:"الشركة بتبعت تحديثات بتصلح مشاكل وتقفل ثغرات وتضيف مزايا. سامسونج وجوجل بيوعدوا دلوقتي بـ 7 سنين تحديثات في الفلاجشيب.",y:"موبايل بيتحدث سنين معناه إنه يفضل آمن وسريع، ومش هتحس إنه بقى قديم بسرعة.",m:"موبايل مش بيتحدث هيبقى عرضة للاختراق، والتطبيقات الحديثة هتبطل تدعمه."},
+{id:"esim",keys:["esim","اي سيم","شريحة الكترونية"],t:"الشريحة الإلكترونية (eSIM)",w:"شريحة مدمجة جوا الموبايل، بتتفعل بكود من شركة المحمول من غير شريحة بلاستيك.",y:"تضيف خط تاني أو خط سفر بسهولة من غير ما تشتري شريحة، وتقدر تخزن كذا خط وتبدل بينهم.",m:"من غيرها هتعتمد على الشرائح العادية بس. خد بالك: مش كل شركات المحمول في مصر بتدعم eSIM لكل الأجهزة."},
+{id:"weight",keys:["وزن","الوزن","سماكة"],t:"الوزن والسماكة",w:"وزن الموبايل بالجرام وسماكته بالمللي. أقل من 180 جرام خفيف، وفوق 210 تقيل.",y:"موبايل خفيف مريح في الاستخدام الطويل وفي جيبك، والتقيل بيتعب إيدك خصوصًا مع جراب.",m:"موبايل تقيل مع الوقت هيخليك تحس بثقل في إيدك، خصوصًا لو بتستخدمه كتير."},
+{id:"gps",keys:["gps","جي بي اس","الملاحة"],t:"GPS والملاحة",w:"تحديد مكانك بالأقمار الصناعية. أساس خرائط جوجل وأوبر وتتبع الأماكن.",y:"كل موبايل دلوقتي فيه GPS، بس الدقة بتفرق في الأماكن المزدحمة بين العمارات.",m:"من غيره مستحيل تستخدم الخرائط أو تطلب أوبر أو تشارك مكانك."},
+{id:"wifi",keys:["واي فاي","wifi","wifi 6"],t:"Wi-Fi",w:"الاتصال بشبكة النت المنزلية. الإصدارات الأحدث (Wi-Fi 6 و7) أسرع وأثبت مع الراوترات الحديثة.",y:"نت أسرع وأثبت في البيت، خصوصًا لو راوترك حديث وخطك سريع.",m:"إصدار قديم هيشتغل عادي، بس مش هيوصل لأقصى سرعة خطك لو خطك سريع جدًا."},
+{id:"antutu",keys:["انتوتو","أنتوتو","antutu","بنشمارك","benchmark"],t:"أنتوتو (اختبار الأداء)",w:"تطبيق بيقيس قوة الموبايل برقم. كل ما الرقم يزيد الأداء يكون أعلى.",y:"طريقة سريعة تقارن بيها بين موبايلين: موبايل بـ 400 ألف نقطة أقوى من واحد بـ 200 ألف. بس الرقم مش كل حاجة، النعومة والبطارية برضه مهمة.",m:"مفيش عيب في الموبايل نفسه، بس من غير مقارنة أرقام صعب تحكم على القوة من الاسم بس."},
+{id:"ai",keys:["ذكاء اصطناعي","ذكاء إصطناعي"," ai","الذكاء"],t:"مميزات الذكاء الاصطناعي",w:"حاجات زي تحسين الصور تلقائيًا، مسح حاجات من الصورة، ترجمة فورية، وتلخيص نصوص. موجودة في الفلاجشيب وبعض المتوسطة.",y:"بتسهل حاجات كانت محتاجة برامج تانية: تمسح شخص من صورة، تترجم منيو، تكتب رسالة بشكل أحسن.",m:"من غيرها الموبايل شغال عادي، بس هتفوتك مزايا شيك بقت منتشرة في الموديلات الجديدة."},
+{id:"fold",keys:["طي","قابلة للطي","فولد","فليب","fold","flip"],t:"الشاشات القابلة للطي",w:"موبايل شاشته بتتطوي: إما يبقى تابلت صغير لما يتفتح (Fold)، أو يتصغر لنص حجمه في جيبك (Flip).",y:"شاشة كبيرة في مساحة صغيرة، وشكل مميز. بس أغلى من العادي بكتير.",m:"الشاشات دي أغلى في الصيانة بفرق كبير، وأقل تحملًا للخبطات من الموبايل العادي."},
+{id:"seg",keys:["فئة","اقتصادي","متوسط","رائد","فلاجشيب"],t:"فئة الموبايل السعرية",w:"الموبايلات بتتقسم: اقتصادي (للاستخدام الأساسي)، متوسط (أحسن قيمة مقابل سعر)، فوق متوسط (قريب من الفلاجشيب)، ورائد/فلاجشيب (أعلى مواصفات).",y:"معرفة الفئة بتخليك تقارن صح: ماينفعش تقارن موبايل بـ 5 آلاف بموبايل بـ 30 ألف.",m:"لو اشتريت اقتصادي وانت محتاج ألعاب تقيلة هتتضايق، ولو اشتريت فلاجشيب واستخدامك خفيف هتبقى دفعت فلوس في حاجة مش محتاجاها."},
+];
+
+// مواصفات — offline phone guide & comparison. Vanilla JS, hash router.
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const app = $("#app");
+
+// ---------- helpers ----------
+function norm(s){
+  return (s||"").toString().toLowerCase()
+    .replace(/[\u064B-\u0652]/g,"")
+    .replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+    .replace(/[éè]/g,"e").trim();
+}
+function esc(s){ return (s||"").toString().replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function maxNum(str){ const m=(str||"").match(/\d+/g); return m?Math.max(...m.map(Number)):0; }
+function termById(id){ return GLOSSARY.find(t=>t.id===id); }
+
+// ---------- spec rows ----------
+const ROWS = [
+ {label:"المعالج", get:p=>p.chip, terms:p=>{const t=["chip","nm"]; if(/snapdragon/i.test(p.chip))t.splice(1,0,"snapdragon"); return t;}, win:(a,b)=>Math.sign(a.chipTier-b.chipTier)},
+ {label:"الرام", get:p=>p.ram, terms:()=>["ram"], win:(a,b)=>Math.sign(maxNum(a.ram)-maxNum(b.ram))},
+ {label:"التخزين", get:p=>p.storage, terms:()=>["storage","ufs","sdcard"], win:(a,b)=>Math.sign(maxNum(a.storage)-maxNum(b.storage))},
+ {label:"الشاشة", get:p=>`${p.screen.size} · ${p.screen.type}`, terms:p=>/AMOLED|OLED/i.test(p.screen.type)?["oled","bright","gorilla"]:["lcd","bright","gorilla"]},
+ {label:"معدل التحديث", get:p=>p.screen.refresh+" هيرتز", terms:()=>["refresh"], win:(a,b)=>Math.sign(a.screen.refresh-b.screen.refresh)},
+ {label:"دقة الشاشة", get:p=>p.screen.res, terms:()=>["res"]},
+ {label:"الكاميرا الخلفية", get:p=>p.cam, terms:p=>{const t=["mp"]; if(/OIS/.test(p.cam))t.push("ois"); if(/تيليفوتو|بيريسكوب/.test(p.cam))t.push("tele"); if(/واسعة/.test(p.cam))t.push("ultrawide"); return t;}, win:(a,b)=>Math.sign(maxNum(a.cam)-maxNum(b.cam))},
+ {label:"الكاميرا الأمامية", get:p=>p.camF, terms:()=>["mp"]},
+ {label:"البطارية", get:p=>p.batt+" مللي أمبير", terms:()=>["battery"], win:(a,b)=>Math.sign(a.batt-b.batt)},
+ {label:"سرعة الشحن", get:p=>p.charge+" واط", terms:()=>["charge","wireless"], win:(a,b)=>Math.sign(a.charge-b.charge)},
+ {label:"الشبكة", get:p=>p.net, terms:p=>p.net==="5G"?["5g"]:["5g"]},
+ {label:"مقاومة الماء", get:p=>p.ip||"غير مقاوم", terms:()=>["ip"], win:(a,b)=>Math.sign(ipScore(a.ip)-ipScore(b.ip))},
+ {label:"النظام", get:p=>p.os, terms:()=>["os","updates"]},
+ {label:"السنة", get:p=>p.year, terms:()=>[]},
+ {label:"الفئة", get:p=>p.seg, terms:()=>["seg"]},
+];
+function ipScore(ip){ if(!ip)return 0; if(ip==="IP68")return 3; if(ip==="IP67")return 2; return 1; }
+
+// ---------- views ----------
+function home(q){
+  q = q||"";
+  const nq = norm(q);
+  const list = nq ? ALL_PHONES.filter(p=>norm(p.n+" "+p.alt+" "+p.brand).includes(nq)) : ALL_PHONES;
+  const brands = {};
+  list.forEach(p=>{ (brands[p.brand]=brands[p.brand]||[]).push(p); });
+  let h = `<div class="searchwrap"><input id="q" type="search" placeholder="ابحث بالعربي أو بالإنجليزي… مثال: نوت 14 أو iPhone" value="${esc(q)}"></div>`;
+  if(!list.length){ h += `<div class="empty">مفيش موبايل بالاسم ده في قاعدتنا الحالية. جرب اسم تاني أو بعت لنا الاسم نضيفه.</div>`; }
+  Object.keys(brands).sort().forEach(b=>{
+    h += `<div class="brand">${esc(b)} <span>(${brands[b].length})</span></div><div class="grid">`;
+    brands[b].forEach(p=>{
+      const inCmp = cmp.includes(p.id);
+      h += `<a class="card" href="#/p/${p.id}">
+        <div class="cname">${esc(p.n)}</div>
+        <div class="cmeta">${esc(p.chip)} · ${esc(p.screen.type)}</div>
+        <div class="ctags"><span class="tag">${esc(p.seg)}</span><span class="tag">${p.net}</span><span class="tag">${p.batt} mAh</span></div>
+        <button class="cmpbtn ${inCmp?'on':''}" data-cmp="${p.id}">${inCmp?'✓ في المقارنة':'+ قارن'}</button>
+      </a>`;
+    });
+    h += `</div>`;
+  });
+  app.innerHTML = h;
+  const inp = $("#q");
+  inp.addEventListener("input", ()=>{ sessionStorageTry("set","q",inp.value); render(); const el=$("#q"); el.focus(); el.setSelectionRange(el.value.length,el.value.length); });
+  bindCmp();
+}
+
+function detail(p){
+  let h = `<a class="back" href="#/">← رجوع</a>
+  <div class="ptitle">${esc(p.n)}</div>
+  <div class="psub">${esc(p.brand)} · ${p.year} · <span class="tag">${esc(p.seg)}</span></div>
+  <div class="hint">دوس على أي مواصفة عشان تفهم يعني إيه بالعربي 👇</div>
+  <div class="rows">`;
+  ROWS.forEach(r=>{
+    const terms = r.terms(p);
+    h += `<button class="row" data-terms="${terms.join(",")}">
+      <span class="rl">${esc(r.label)}</span>
+      <span class="rv">${esc(r.get(p))}</span>
+      <span class="ri">؟</span>
+    </button>`;
+  });
+  h += `</div>
+  <div class="actions">
+    <button class="btn" data-cmp="${p.id}">${cmp.includes(p.id)?'✓ اتضاف للمقارنة':'+ ضيفه للمقارنة'}</button>
+    <a class="btn ghost" href="#/compare">صفحة المقارنة</a>
+  </div>`;
+  app.innerHTML = h;
+  document.querySelectorAll(".row").forEach(el=>{
+    el.addEventListener("click",()=>{ openTerms(el.dataset.terms.split(",").filter(Boolean)); });
+  });
+  bindCmp();
+}
+
+function compareView(){
+  const picks = cmp.map(id=>ALL_PHONES.find(p=>p.id===id)).filter(Boolean);
+  let h = `<a class="back" href="#/">← رجوع</a><div class="ptitle">المقارنة</div>`;
+  if(picks.length<2){
+    h += `<div class="empty">اختار موبايلين عشان تقارن بينهم.${picks.length?" لسه واحد.":""}<br>روح لأي موبايل ودوس «+ قارن».</div>`;
+  } else {
+    const [a,b] = picks;
+    h += `<div class="cmptable">
+      <div class="cmprow head"><div></div><div><a href="#/p/${a.id}">${esc(a.n)}</a><button class="x" data-x="${a.id}">✕</button></div><div><a href="#/p/${b.id}">${esc(b.n)}</a><button class="x" data-x="${b.id}">✕</button></div></div>`;
+    let aWins=0,bWins=0;
+    ROWS.forEach(r=>{
+      const w = r.win?r.win(a,b):0;
+      if(w>0)aWins++; if(w<0)bWins++;
+      h += `<div class="cmprow"><div class="cl">${esc(r.label)}</div>
+        <div class="cv ${w>0?'win':w<0?'lose':''}">${esc(r.get(a))}${w>0?' <b>✓</b>':''}</div>
+        <div class="cv ${w<0?'win':w>0?'lose':''}">${esc(r.get(b))}${w<0?' <b>✓</b>':''}</div></div>`;
+    });
+    h += `</div><div class="verdict">${aWins>bWins?`الأقوى إجمالًا في المواصفات: <b>${esc(a.n)}</b> (${aWins} نقطة ضد ${bWins})`:bWins>aWins?`الأقوى إجمالًا في المواصفات: <b>${esc(b.n)}</b> (${bWins} نقطة ضد ${aWins})`:"الاتنين متعادلين في النقاط — الفرق في التفاصيل اللي فوق."} <span class="hint">النقاط دي على الأرقام بس — جودة الكاميرا والشاشة الحقيقية بتفرق كمان.</span></div>`;
+  }
+  app.innerHTML = h;
+  document.querySelectorAll("[data-x]").forEach(el=>el.addEventListener("click",()=>{ cmp = cmp.filter(i=>i!==el.dataset.x); saveCmp(); render(); }));
+}
+
+function termsView(){
+  let h = `<a class="back" href="#/">← رجوع</a><div class="ptitle">قاموس المواصفات</div>
+  <div class="hint">كل المصطلحات اللي هتلاقيها في أي إعلان موبايل، متشرحة بالعربي وبأمثلة.</div><div class="tlist">`;
+  GLOSSARY.forEach(t=>{ h += `<a class="titem" href="#/term/${t.id}">${esc(t.t)}<span>←</span></a>`; });
+  h += `</div>`;
+  app.innerHTML = h;
+}
+
+function termView(t){
+  app.innerHTML = `<a class="back" href="#/terms">← القاموس</a>
+  <div class="ptitle">${esc(t.t)}</div>
+  <div class="sheet inpage">
+    <div class="sh"><span>🧐</span> يعني إيه؟</div><p>${esc(t.w)}</p>
+    <div class="sh"><span>👍</span> ليه يهمك؟</div><p>${esc(t.y)}</p>
+    <div class="sh"><span>⚠️</span> لو مش موجود؟</div><p>${esc(t.m)}</p>
+  </div>`;
+}
+
+// ---------- bottom sheet for term from spec row ----------
+function openTerms(ids){
+  const sheet = $("#sheet"), body = $("#sheetbody");
+  let h = "";
+  ids.forEach((id,i)=>{
+    const t = termById(id); if(!t)return;
+    h += `${i?'<hr class="sep">':''}<div class="stitle">${esc(t.t)}</div>
+    <div class="sh"><span>🧐</span> يعني إيه؟</div><p>${esc(t.w)}</p>
+    <div class="sh"><span>👍</span> ليه يهمك؟</div><p>${esc(t.y)}</p>
+    <div class="sh"><span>⚠️</span> لو مش موجود؟</div><p>${esc(t.m)}</p>`;
+  });
+  body.innerHTML = h;
+  sheet.classList.add("open");
+}
+$("#sheetclose").addEventListener("click",()=>$("#sheet").classList.remove("open"));
+$("#sheet").addEventListener("click",e=>{ if(e.target.id==="sheet") $("#sheet").classList.remove("open"); });
+
+// ---------- compare state ----------
+let cmp = sessionStorageTry("get","cmp") || [];
+function saveCmp(){ sessionStorageTry("set","cmp",cmp); }
+function sessionStorageTry(mode,key,val){
+  try{
+    if(mode==="get"){ const v=sessionStorage.getItem("kp_"+key); return v?JSON.parse(v):null; }
+    sessionStorage.setItem("kp_"+key,JSON.stringify(val));
+  }catch(e){ return null; }
+}
+function bindCmp(){
+  document.querySelectorAll("[data-cmp]").forEach(el=>el.addEventListener("click",e=>{
+    e.preventDefault(); e.stopPropagation();
+    const id = el.dataset.cmp;
+    if(cmp.includes(id)){ cmp = cmp.filter(i=>i!==id); }
+    else { if(cmp.length>=2) cmp.shift(); cmp.push(id); }
+    saveCmp(); render();
+  }));
+}
+
+// ---------- router ----------
+function render(){
+  const h = location.hash || "#/";
+  window.scrollTo(0,0);
+  if(h.startsWith("#/p/")){
+    const p = ALL_PHONES.find(x=>x.id===h.slice(4));
+    p?detail(p):home("");
+  } else if(h==="#/compare"){ compareView(); }
+  else if(h==="#/terms"){ termsView(); }
+  else if(h.startsWith("#/term/")){ const t=termById(h.slice(7)); t?termView(t):termsView(); }
+  else { home(sessionStorageTry("get","q")||""); }
+  $("#cmpfab").style.display = cmp.length? "flex":"none";
+  $("#cmpfab").textContent = `⚖️ المقارنة (${cmp.length})`;
+}
+window.addEventListener("hashchange",render);
+$("#cmpfab").addEventListener("click",()=>location.hash="#/compare");
+render();
+})();
+
+</script>
+<script>
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
+</script>
+</body>
+</html>
